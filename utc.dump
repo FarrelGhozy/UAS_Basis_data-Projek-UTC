@@ -1,0 +1,234 @@
+-- MySQL dump 10.13  Distrib 8.0.18, for Win64 (x86_64)
+--
+-- Host: 127.0.0.1    Database: utc
+-- ------------------------------------------------------
+-- Server version	8.4.5
+
+/*!40101 SET @OLD_CHARACTER_SET_CLIENT=@@CHARACTER_SET_CLIENT */;
+/*!40101 SET @OLD_CHARACTER_SET_RESULTS=@@CHARACTER_SET_RESULTS */;
+/*!40101 SET @OLD_COLLATION_CONNECTION=@@COLLATION_CONNECTION */;
+/*!50503 SET NAMES utf8mb4 */;
+/*!40103 SET @OLD_TIME_ZONE=@@TIME_ZONE */;
+/*!40103 SET TIME_ZONE='+00:00' */;
+/*!40014 SET @OLD_UNIQUE_CHECKS=@@UNIQUE_CHECKS, UNIQUE_CHECKS=0 */;
+/*!40014 SET @OLD_FOREIGN_KEY_CHECKS=@@FOREIGN_KEY_CHECKS, FOREIGN_KEY_CHECKS=0 */;
+/*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
+/*!40111 SET @OLD_SQL_NOTES=@@SQL_NOTES, SQL_NOTES=0 */;
+
+--
+-- Table structure for table `detail_servis`
+--
+
+DROP TABLE IF EXISTS `detail_servis`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `detail_servis` (
+  `id_detail_servis` int NOT NULL AUTO_INCREMENT,
+  `id_servis` int DEFAULT NULL,
+  `id_jasa` int DEFAULT NULL,
+  `id_komponen` int DEFAULT NULL,
+  `jumlah_komponen` int DEFAULT '1',
+  `subtotal` decimal(10,2) DEFAULT NULL,
+  PRIMARY KEY (`id_detail_servis`),
+  KEY `id_servis` (`id_servis`),
+  KEY `id_jasa` (`id_jasa`),
+  KEY `id_komponen` (`id_komponen`),
+  CONSTRAINT `detail_servis_ibfk_1` FOREIGN KEY (`id_servis`) REFERENCES `servis` (`id_servis`),
+  CONSTRAINT `detail_servis_ibfk_2` FOREIGN KEY (`id_jasa`) REFERENCES `jasa` (`id_jasa`),
+  CONSTRAINT `detail_servis_ibfk_3` FOREIGN KEY (`id_komponen`) REFERENCES `komponen` (`id_komponen`)
+) ENGINE=InnoDB AUTO_INCREMENT=12 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `detail_servis`
+--
+
+LOCK TABLES `detail_servis` WRITE;
+/*!40000 ALTER TABLE `detail_servis` DISABLE KEYS */;
+INSERT INTO `detail_servis` VALUES (1,1,1,2,1,400000.00),(2,1,2,NULL,NULL,50000.00),(3,3,NULL,NULL,NULL,80000.00),(4,2,3,3,1,500000.00),(5,4,4,8,1,320000.00),(6,5,2,9,1,550000.00),(7,6,5,10,1,1050000.00),(8,7,6,NULL,NULL,80000.00),(9,8,2,2,1,300000.00),(10,9,4,2,1,420000.00),(11,10,3,3,1,500000.00);
+/*!40000 ALTER TABLE `detail_servis` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `jasa`
+--
+
+DROP TABLE IF EXISTS `jasa`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `jasa` (
+  `id_jasa` int NOT NULL AUTO_INCREMENT,
+  `nama_jasa` varchar(100) DEFAULT NULL,
+  `harga_jasa` decimal(10,2) DEFAULT NULL,
+  PRIMARY KEY (`id_jasa`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `jasa`
+--
+
+LOCK TABLES `jasa` WRITE;
+/*!40000 ALTER TABLE `jasa` DISABLE KEYS */;
+INSERT INTO `jasa` VALUES (1,'Install Ulang OS',100000.00),(2,'Pembersihan Debu',50000.00),(3,'Ganti LCD',350000.00),(4,'Perbaikan Keyboard',150000.00),(5,'Penggantian Baterai',250000.00),(6,'Pemasangan Software',75000.00),(7,'Upgrade RAM',120000.00),(8,'Penggantian Harddisk',400000.00),(9,'Kalibrasi Layar',80000.00),(10,'Update Firmware',60000.00);
+/*!40000 ALTER TABLE `jasa` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `komponen`
+--
+
+DROP TABLE IF EXISTS `komponen`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `komponen` (
+  `id_komponen` int NOT NULL AUTO_INCREMENT,
+  `nama_komponen` varchar(100) DEFAULT NULL,
+  `harga_satuan` decimal(10,2) DEFAULT NULL,
+  `stok` int DEFAULT NULL,
+  PRIMARY KEY (`id_komponen`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `komponen`
+--
+
+LOCK TABLES `komponen` WRITE;
+/*!40000 ALTER TABLE `komponen` DISABLE KEYS */;
+INSERT INTO `komponen` VALUES (1,'Baterai Laptop Asus',450000.00,10),(2,'RAM DDR4 8GB',300000.00,15),(3,'LCD Samsung A52',500000.00,5),(4,'Keyboard Laptop Asus',200000.00,7),(5,'Baterai HP Pavilion',550000.00,5),(6,'Harddisk 1TB',650000.00,8),(7,'SSD 512GB',950000.00,4),(8,'Cartridge Epson L3150',150000.00,12),(9,'Mainboard Asus X450',1200000.00,2),(10,'Fan Laptop Lenovo',180000.00,6);
+/*!40000 ALTER TABLE `komponen` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `pelanggan`
+--
+
+DROP TABLE IF EXISTS `pelanggan`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `pelanggan` (
+  `id_pelanggan` int NOT NULL AUTO_INCREMENT,
+  `nama_pelanggan` varchar(100) NOT NULL,
+  `no_hp` varchar(20) DEFAULT NULL,
+  `status` varchar(20) DEFAULT NULL,
+  `gender` enum('Laki-laki','Perempuan') DEFAULT NULL,
+  PRIMARY KEY (`id_pelanggan`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `pelanggan`
+--
+
+LOCK TABLES `pelanggan` WRITE;
+/*!40000 ALTER TABLE `pelanggan` DISABLE KEYS */;
+INSERT INTO `pelanggan` VALUES (1,'Ahmad Zaky','081234567890','Mahasiswa','Laki-laki'),(2,'Ustadz Ridwan','082112223333','Dosen','Laki-laki'),(3,'Nabila Salsabila','083344556677','Mahasiswa','Perempuan'),(4,'Budi Santoso','081222334455','Mahasiswa','Laki-laki'),(5,'Siti Aisyah','081333444555','Mahasiswa','Perempuan'),(6,'Rizky Pratama','081444555666','Dosen','Laki-laki'),(7,'Dewi Lestari','081555666777','Mahasiswa','Perempuan'),(8,'Andi Wijaya','081666777888','Mahasiswa','Laki-laki'),(9,'Rina Marlina','081777888999','Dosen','Laki-laki'),(10,'Bagus Setiawan','081888999000','Mahasiswa','Laki-laki');
+/*!40000 ALTER TABLE `pelanggan` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `perangkat`
+--
+
+DROP TABLE IF EXISTS `perangkat`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `perangkat` (
+  `id_perangkat` int NOT NULL AUTO_INCREMENT,
+  `id_pelanggan` int DEFAULT NULL,
+  `jenis_perangkat` varchar(20) DEFAULT NULL,
+  `merk` varchar(50) DEFAULT NULL,
+  `model` varchar(50) DEFAULT NULL,
+  `no_seri` varchar(50) DEFAULT NULL,
+  `kelengkapan` text,
+  PRIMARY KEY (`id_perangkat`),
+  KEY `id_pelanggan` (`id_pelanggan`),
+  CONSTRAINT `perangkat_ibfk_1` FOREIGN KEY (`id_pelanggan`) REFERENCES `pelanggan` (`id_pelanggan`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `perangkat`
+--
+
+LOCK TABLES `perangkat` WRITE;
+/*!40000 ALTER TABLE `perangkat` DISABLE KEYS */;
+INSERT INTO `perangkat` VALUES (1,1,'Laptop','Asus','Vivobook A412','SN12345','Charger, Tas'),(2,2,'HP','Samsung','Galaxy A52','SN54321','Charger'),(3,3,'Printer','Canon','Pixma G2010','SN77777','Kabel USB'),(4,4,'Laptop','Lenovo','Thinkpad X1','SN88888','Charger'),(5,5,'HP','Xiaomi','Redmi Note 10','SN99999','Charger, Earphone'),(6,6,'PC','Dell','Optiplex 3020','SN11111','Keyboard, Mouse'),(7,7,'Printer','Epson','L3150','SN22222','Kabel Power'),(8,8,'Laptop','HP','Pavilion 14','SN33333','Charger'),(9,9,'Laptop','Acer','Aspire 5','SN44444','Charger'),(10,10,'HP','Oppo','Reno 8','SN55555','Charger');
+/*!40000 ALTER TABLE `perangkat` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `servis`
+--
+
+DROP TABLE IF EXISTS `servis`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `servis` (
+  `id_servis` int NOT NULL AUTO_INCREMENT,
+  `id_perangkat` int DEFAULT NULL,
+  `id_teknisi` int DEFAULT NULL,
+  `tanggal_masuk` datetime DEFAULT NULL,
+  `tanggal_selesai` datetime DEFAULT NULL,
+  `deskripsi_kerusakan` text,
+  `total_biaya` decimal(10,2) DEFAULT NULL,
+  `status_perbaikan` varchar(20) DEFAULT NULL,
+  PRIMARY KEY (`id_servis`),
+  KEY `id_perangkat` (`id_perangkat`),
+  KEY `id_teknisi` (`id_teknisi`),
+  CONSTRAINT `servis_ibfk_1` FOREIGN KEY (`id_perangkat`) REFERENCES `perangkat` (`id_perangkat`),
+  CONSTRAINT `servis_ibfk_2` FOREIGN KEY (`id_teknisi`) REFERENCES `teknisi` (`id_teknisi`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `servis`
+--
+
+LOCK TABLES `servis` WRITE;
+/*!40000 ALTER TABLE `servis` DISABLE KEYS */;
+INSERT INTO `servis` VALUES (1,1,1,'2025-07-25 10:00:00','2025-07-26 15:00:00','Laptop tidak menyala',550000.00,'Selesai'),(2,2,2,'2025-07-26 09:30:00',NULL,'Layar retak',0.00,'Antrian'),(3,3,1,'2025-07-26 13:45:00','2025-07-27 17:00:00','Printer tidak mengeluarkan tinta',80000.00,'Selesai'),(4,4,3,'2025-07-28 09:00:00','2025-07-28 15:00:00','Keyboard tidak berfungsi',170000.00,'Selesai'),(5,5,4,'2025-07-28 10:15:00',NULL,'HP mati total',0.00,'Antrian'),(6,6,5,'2025-07-28 11:30:00','2025-07-29 16:00:00','PC lemot',500000.00,'Selesai'),(7,7,6,'2025-07-28 12:45:00','2025-07-29 17:30:00','Printer tidak terkoneksi',100000.00,'Selesai'),(8,8,7,'2025-07-28 14:00:00',NULL,'Baterai drop',0.00,'Antrian'),(9,9,8,'2025-07-28 15:15:00','2025-07-30 10:00:00','Upgrade RAM',420000.00,'Selesai'),(10,10,1,'2025-07-28 16:30:00',NULL,'LCD pecah',0.00,'Antrian');
+/*!40000 ALTER TABLE `servis` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Table structure for table `teknisi`
+--
+
+DROP TABLE IF EXISTS `teknisi`;
+/*!40101 SET @saved_cs_client     = @@character_set_client */;
+/*!50503 SET character_set_client = utf8mb4 */;
+CREATE TABLE `teknisi` (
+  `id_teknisi` int NOT NULL AUTO_INCREMENT,
+  `nama_teknisi` varchar(100) DEFAULT NULL,
+  `no_hp` varchar(15) DEFAULT NULL,
+  `keahlian` varchar(50) DEFAULT NULL,
+  PRIMARY KEY (`id_teknisi`)
+) ENGINE=InnoDB AUTO_INCREMENT=11 DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;
+/*!40101 SET character_set_client = @saved_cs_client */;
+
+--
+-- Dumping data for table `teknisi`
+--
+
+LOCK TABLES `teknisi` WRITE;
+/*!40000 ALTER TABLE `teknisi` DISABLE KEYS */;
+INSERT INTO `teknisi` VALUES (1,'Farrel Ghozy Affifudin','0811111111','Hardware'),(2,'Muhammad wildan','0822222222','Software'),(3,'Rasya Muhammad','0823333333','Hardware'),(4,'Diyau Kaukab','0824444444','Software'),(5,'Nur Syamsi','0825555555','Hardware'),(6,'Baso Akbar','0826666666','Software'),(7,'Muhammad Tamam','0827777777','Hardware'),(8,'Rudi Hartono','0828888888','Software'),(9,'Dian Permata','0829999999','Hardware'),(10,'Agus Prasetyo','0830000000','Software');
+/*!40000 ALTER TABLE `teknisi` ENABLE KEYS */;
+UNLOCK TABLES;
+
+--
+-- Dumping routines for database 'utc'
+--
+/*!40103 SET TIME_ZONE=@OLD_TIME_ZONE */;
+
+/*!40101 SET SQL_MODE=@OLD_SQL_MODE */;
+/*!40014 SET FOREIGN_KEY_CHECKS=@OLD_FOREIGN_KEY_CHECKS */;
+/*!40014 SET UNIQUE_CHECKS=@OLD_UNIQUE_CHECKS */;
+/*!40101 SET CHARACTER_SET_CLIENT=@OLD_CHARACTER_SET_CLIENT */;
+/*!40101 SET CHARACTER_SET_RESULTS=@OLD_CHARACTER_SET_RESULTS */;
+/*!40101 SET COLLATION_CONNECTION=@OLD_COLLATION_CONNECTION */;
+/*!40111 SET SQL_NOTES=@OLD_SQL_NOTES */;
+
+-- Dump completed on 2025-08-13  0:02:34
